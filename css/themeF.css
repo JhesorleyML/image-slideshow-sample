@@ -1,0 +1,81 @@
+/* Theme F: Digital Glitch Effect */
+
+.photo-item.active {
+    animation: glitchMain 5s step-end forwards;
+    position: relative;
+    background: #000;
+}
+
+/* The glitch "ghost" layers */
+.photo-item.active::before,
+.photo-item.active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    display: none;
+}
+
+/* We use the image itself but with filters and offsets */
+.photo-item.active img {
+    animation: glitchImage 5s linear forwards;
+}
+
+@keyframes glitchImage {
+    0% { transform: scale(1); filter: none; opacity: 0; }
+    5% { transform: scale(1.02); filter: hue-rotate(90deg); opacity: 1; }
+    7% { transform: translateX(-10px); filter: contrast(200%); }
+    9% { transform: translateX(10px) skewX(20deg); filter: invert(100%); }
+    11% { transform: translate(0) skewX(0); filter: none; }
+    /* Steady period */
+    85% { transform: scale(1); filter: none; opacity: 1; }
+    /* Exit glitch */
+    90% { transform: translateX(-20px); filter: sepia(100%) saturate(500%); }
+    95% { transform: scale(1.2) skewY(10deg); filter: hue-rotate(-180deg); opacity: 0.5; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* The Caption: Cyberpunk / Digital Style */
+.caption {
+    font-family: 'Courier New', Courier, monospace;
+    background: #000;
+    color: #0f0; /* Matrix Green */
+    border: 1px solid #0f0;
+    padding: 5px 15px;
+    text-shadow: 2px 0 #f0f, -2px 0 #0ff;
+    bottom: 50px;
+    opacity: 0;
+    animation: glitchText 5s linear forwards;
+}
+
+@keyframes glitchText {
+    0% { opacity: 0; transform: scaleY(0); }
+    10% { opacity: 1; transform: scaleY(1); }
+    12% { transform: translateX(-5px); }
+    14% { transform: translateX(5px); }
+    16% { transform: translateX(0); }
+    85% { opacity: 1; transform: scale(1); }
+    90% { transform: skewX(45deg); opacity: 0.5; }
+    100% { opacity: 0; transform: scale(0); }
+}
+
+/* Random horizontal "slices" using clip-path */
+.photo-item.active::before {
+    display: block;
+    z-index: 5;
+    background-image: inherit;
+    animation: glitchSlices 5s infinite;
+    opacity: 0.5;
+}
+
+@keyframes glitchSlices {
+    0%, 100% { clip-path: inset(100% 0 0 0); }
+    10% { clip-path: inset(20% 0 70% 0); transform: translateX(-15px); }
+    12% { clip-path: inset(50% 0 30% 0); transform: translateX(15px); }
+    14% { clip-path: inset(10% 0 85% 0); transform: translateX(-5px); }
+    16% { clip-path: inset(80% 0 5% 0); transform: translateX(25px); }
+    18% { clip-path: inset(100% 0 0 0); }
+}

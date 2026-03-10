@@ -1,0 +1,9 @@
+/* Theme A: Direct display, no effects */
+.photo-item.active {
+    display: flex;
+}
+
+.caption {
+    background: rgba(0,0,0,0.5);
+    padding: 10px;
+}

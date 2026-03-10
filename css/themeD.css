@@ -1,0 +1,47 @@
+/* Theme D */
+.photo-item.active {
+    width: 85%;
+    height: 85%;
+    border: 3px solid #fff;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* transform is set in JS for random rotation */
+    display: flex;
+    flex-direction: column;
+    animation: slideInFromLeftThemeD 0.8s ease-out forwards;
+}
+
+@keyframes slideInFromLeftThemeD {
+    0% { left: -100%; opacity: 0; }
+    100% { left: 50%; opacity: 1; }
+}
+
+.photo-item img {
+    width: 100%;
+    height: calc(100% - 60px);
+    object-fit: cover;
+    flex: none; /* Override main.css flex */
+}
+
+.caption {
+    position: relative;
+    background: #fff; /* Same as border color */
+    color: #000;
+    bottom: 0;
+    left: 0;
+    transform: none; /* Override main.css transform */
+    width: 100%;
+    padding: 15px;
+    text-shadow: none;
+    font-weight: bold;
+    text-align: center;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+}

@@ -1,0 +1,298 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+#slideshow-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#photo-display {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.photo-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.photo-item.active {
+    display: flex;
+}
+
+.photo-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.caption {
+    position: absolute;
+    bottom: 40px;
+    width: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 28px;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 4px;
+    z-index: 100;
+}
+
+#drop-area {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 3px dashed #666;
+    padding: 60px;
+    text-align: center;
+    background: rgba(20, 20, 20, 0.9);
+    z-index: 500;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+#drop-area:hover, #drop-area.highlight {
+    border-color: #007bff;
+    background: rgba(30, 30, 30, 0.95);
+}
+
+#drop-area p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+#drop-area button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    background: #007bff;
+    border: none;
+    color: #fff;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+#drop-area button:hover {
+    background: #0056b3;
+}
+
+#drop-area label {
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Burger Menu Button */
+.burger-menu {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+}
+
+.burger-menu:hover {
+    background: rgba(0, 123, 255, 0.8);
+    border-color: #007bff;
+}
+
+.burger-menu span {
+    width: 20px;
+    height: 2px;
+    background: #fff;
+    transition: all 0.3s ease;
+}
+
+.burger-menu.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.burger-menu.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Config Panel - Updated for Slide-in */
+#config-panel {
+    position: fixed;
+    top: 0;
+    right: -320px; /* Hidden by default */
+    height: 100vh;
+    width: 320px;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(15px);
+    padding: 80px 30px 30px 30px;
+    z-index: 1000;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    border-left: 1px solid rgba(255,255,255,0.1);
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    display: block !important; /* Allow transition */
+}
+
+#config-panel.open {
+    right: 0;
+}
+
+#config-panel h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 400;
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.config-section {
+    margin-bottom: 20px;
+}
+
+.config-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.config-section select {
+    width: 100%;
+    padding: 8px;
+    background: #444;
+    border: 1px solid #555;
+    color: #fff;
+    border-radius: 4px;
+}
+
+#command-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+}
+
+.command-bar-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(3px);
+}
+
+.command-bar-content {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    background: #222;
+    padding: 0;
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0,0,0,1);
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+#command-input {
+    width: 100%;
+    padding: 20px;
+    background: #222;
+    border: none;
+    border-bottom: 1px solid #333;
+    color: #fff;
+    box-sizing: border-box;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+#command-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#command-options li {
+    padding: 15px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #2a2a2a;
+    transition: background 0.2s;
+}
+
+#command-options li:last-child {
+    border-bottom: none;
+}
+
+#command-options li.selected {
+    background: #007bff;
+}
+
+.sortable-list {
+    max-height: 150px;
+    overflow-y: auto;
+    background: #1a1a1a;
+    border-radius: 4px;
+    padding: 5px;
+}
+
+.sort-item {
+    padding: 8px 12px;
+    border-bottom: 1px solid #2a2a2a;
+    cursor: grab;
+    background: #252525;
+    margin-bottom: 4px;
+    border-radius: 2px;
+    font-size: 0.9rem;
+}
+
+.sort-item:last-child {
+    margin-bottom: 0;
+}
+
+.sort-item:active {
+    cursor: grabbing;
+}

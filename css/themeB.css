@@ -1,0 +1,22 @@
+/* Theme B */
+@keyframes themeB-Animation {
+    0% { transform: translateX(-100%); opacity: 0; }
+    /* Slide from left towards the right */
+    15% { transform: translateX(20%); opacity: 1; }
+    /* Settle back to middle */
+    25% { transform: translateX(0); opacity: 1; }
+    /* Stay in middle */
+    85% { transform: translateX(0); opacity: 1; }
+    /* Slide from middle to right off screen */
+    100% { transform: translateX(100%); opacity: 0; }
+}
+
+.photo-item.active {
+    animation: themeB-Animation 5s ease-in-out forwards;
+}
+
+.caption {
+    opacity: 0;
+    animation: themeB-Animation 5s ease-in-out forwards;
+    animation-delay: 300ms;
+}

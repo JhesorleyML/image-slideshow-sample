@@ -1,0 +1,32 @@
+/* Theme C */
+@keyframes themeC-PhotoAnimation {
+    0% { transform: translateY(100%); opacity: 0; }
+    /* Slide from bottom towards the top (overshoot) */
+    15% { transform: translateY(-20%); opacity: 1; }
+    /* Settle back down to middle */
+    25% { transform: translateY(0); opacity: 1; }
+    /* Stay in middle */
+    85% { transform: translateY(0); opacity: 1; }
+    /* Slide from middle to top off screen */
+    100% { transform: translateY(-100%); opacity: 0; }
+}
+
+.photo-item.active {
+    animation: themeC-PhotoAnimation 5s ease-in-out forwards;
+}
+
+.caption span {
+    display: inline-block;
+    opacity: 0;
+    animation: themeC-WordAnimation 5s ease-in-out forwards;
+}
+
+@keyframes themeC-WordAnimation {
+    0% { transform: translateY(50px); opacity: 0; }
+    /* Entrance for the specific word */
+    15% { transform: translateY(0); opacity: 1; }
+    /* Stay */
+    85% { transform: translateY(0); opacity: 1; }
+    /* Exit upward */
+    100% { transform: translateY(-50px); opacity: 0; }
+}

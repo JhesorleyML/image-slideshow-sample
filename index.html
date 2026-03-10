@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Slideshow</title>
+    <link rel="stylesheet" id="main-css" href="css/main.css" />
+    <link rel="stylesheet" id="theme-css" href="css/themeA.css" />
+  </head>
+  <body>
+    <!--Slideshow Container-->
+    <div id="slideshow-container">
+      <div id="photo-display"></div>
+      <div id="drop-area">
+        <p>
+          Drag & drop photos here or
+          <label for="file-input">select files</label>
+        </p>
+        <input type="file" id="file-input" multiple accept="image/*" hidden />
+        <button id="load-samples">Load Sample Photos</button>
+      </div>
+    </div>
+
+    <!--Configuration Panel (Burger)-->
+    <button id="config-toggle" class="burger-menu hidden">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!--Configuration Panel-->
+    <div id="config-panel" class="hidden">
+      <h3>Configuration</h3>
+      <div class="config-section">
+        <label>Operating Mode:</label>
+        <select id="mode-select">
+          <option value="manual">Manual</option>
+          <option value="auto">Auto-playing</option>
+          <option value="random">Random</option>
+        </select>
+      </div>
+      <div class="config-section">
+        <label>Theme:</label>
+        <select id="theme-select">
+          <option value="A">Theme A</option>
+          <option value="B">Theme B</option>
+          <option value="C">Theme C</option>
+          <option value="D">Theme D</option>
+          <option value="E">Theme E</option>
+          <option value="F">Theme F</option>
+        </select>
+      </div>
+      <div class="config-section">
+        <label>Sorting:</label>
+        <div id="photo-list" class="sortable-list"></div>
+      </div>
+    </div>
+
+    <!--Command Bar-->
+    <div id="command-bar" class="hidden">
+      <div class="command-bar-overlay"></div>
+      <div class="command-bar-content">
+        <input type="text" id="command-input" placeholder="Type a command..." />
+        <ul id="command-options"></ul>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
